@@ -5,16 +5,27 @@
 ## 공개 주소 (고객에게 보내는 주소)
 
 ```
+https://harumarurang.github.io/pyeonhan-inquiry/
+```
+
+- GitHub Pages(이 저장소, Public, `main` 브랜치 루트)에서 서비스된다. 2026-12-17 켜고 확인함.
+- 짧아서 부재중 자동문자(SMS 90바이트)에도 들어간다. 로그인 없이 열린다.
+- 검색 노출을 막으려고 `index.html`에 `<meta name="robots" content="noindex, nofollow">`를 걸어 두었다.
+- 2026-12-17 확인: HTTP 200, 로고·파비콘·og 이미지 로딩, 폼 제출 1건이 Google Form 7개 항목에 그대로 저장됨(테스트 응답은 삭제).
+
+### 예전 주소 (Apps Script 웹앱, 그대로 살아 있음 — 백업용)
+
+```
 https://script.google.com/macros/s/AKfycbyUgc9_DcdxEPobCqH4KsB6jmZQ5QmJqJ01dmwuOYSQsqBYaaFq_PC30iA2-h07kDZz/exec
 ```
 
-- 로그인 없이 누구나 열 수 있음(비로그인 접속 확인 완료, 2026-12-17).
-- Google Apps Script 웹앱이라 주소가 길다. 문자는 LMS로 나간다.
+- 같은 페이지를 Apps Script로 띄우는 주소. GitHub Pages가 막힐 때 대신 보낼 수 있다.
 
 ## 구성 요소
 
 | 무엇 | 어디 | ID |
 | --- | --- | --- |
+| 페이지 호스팅(본선) | GitHub Pages — 이 저장소 `main` / 루트 | `https://harumarurang.github.io/pyeonhan-inquiry/` |
 | 웹앱(페이지 띄우기·전송) | script.google.com 프로젝트 `편한홈케어 문의접수 페이지` | `1b0Dat3dbAdta9XGCYYjPl4fvyPUvLu8SaNK6wVS-RSQsNT1wSSukIDhr` |
 | 페이지 원본(HTML) | 내 드라이브 `편한홈케어_문의접수_page.html` | `1WDTUpzYmuqSF7Kcc5DPnUirlLLOMKWpI` |
 | 응답이 쌓이는 곳 | Google Form `편한 홈케어 · 편한케어 고객 문의 접수` | `1DPE0e1nHIyFt84ZqXBtMkeiyHwHwoSAGk5qyOfFwv2I` |
@@ -46,8 +57,16 @@ https://script.google.com/macros/s/AKfycbyUgc9_DcdxEPobCqH4KsB6jmZQ5QmJqJ01dmwuO
 
 ## 고칠 때
 
-### 문구·디자인만 바꾸기 (재배포 필요 없음)
-1. `index.html`을 고친 뒤 `appsscript.html`을 다시 만든다(로고 내장 치환 + og 메타 제거).
+### 문구·디자인 바꾸기 (GitHub Pages — 이쪽이 본선)
+1. `index.html`을 고친다(로고는 `assets/logo.png` 상대 경로 그대로).
+2. 커밋해서 `main`에 push하면 Pages가 1분 안에 자동으로 다시 올린다.
+   ```
+   git add -A && git commit -m "문구 수정" && git push
+   ```
+3. 바꾼 주소에서 새로고침(캐시 10분, `cache-control: max-age=600`).
+
+### 같은 내용을 Apps Script 판에도 반영하기(백업 주소용)
+1. `appsscript.html`을 다시 만든다(로고 내장 치환 + og 메타 제거).
 2. 드라이브 파일을 같은 ID로 덮어쓴다:
    ```
    gog drive upload work/pyeonhan-inquiry/appsscript.html \
