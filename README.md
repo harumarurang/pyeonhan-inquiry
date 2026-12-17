@@ -41,7 +41,7 @@ https://script.google.com/macros/s/AKfycbyUgc9_DcdxEPobCqH4KsB6jmZQ5QmJqJ01dmwuO
 1. 고객이 `/exec` 주소를 연다 → Apps Script `doGet()`이 드라이브의 `편한홈케어_문의접수_page.html`을 읽어 그대로 보여준다.
 2. 고객이 "문의 남기기"를 누른다 → 페이지가 `google.script.run.submitInquiry(...)`를 호출한다.
 3. 서버가 `UrlFetchApp`으로 Google Form의 `formResponse`에 POST → 응답이 폼에 저장된다.
-4. 새 응답이 오면 harumarurang@gmail.com으로 **이메일 알림**이 온다(2026-12-17 켜 둠).
+4. 새 응답이 오면 harumarurang@gmail.com으로 **이메일 알림**이 온다(2026-12-17 켜 둠). 보내는 사람은 `Google Forms <forms-receipts-noreply@google.com>`, 제목은 `양식 편한 홈케어 · 편한케어 고객 문의 접수에 새로운 응답이 있습니다.` — 2026-12-17 17:54 테스트 응답으로 수신 확인(제출 후 약 30초).
 
 폼 문항과 `entry.번호` 대응(바꾸면 아래 표와 `appsscript/Code.gs`, `index.html`의 `ENTRY`를 함께 고쳐야 함):
 
@@ -81,6 +81,8 @@ https://script.google.com/macros/s/AKfycbyUgc9_DcdxEPobCqH4KsB6jmZQ5QmJqJ01dmwuO
 
 ### 응답 확인
 - 폼 편집 화면의 `응답` 탭, 또는 `gog forms responses list 1DPE0e1nHIyFt84ZqXBtMkeiyHwHwoSAGk5qyOfFwv2I`
+- 새 응답은 메일로도 온다(위 '동작 방식' 4번).
+- 테스트 응답을 지우려면: 응답 탭 → `개별 응답 보기` → `응답 삭제`.(Forms API에는 응답 삭제 기능이 없어 화면에서 지워야 한다)
 - 엑셀로 받으려면 응답 탭 → ⋮ → `응답 다운로드(.csv)` / `Sheets에 연결`
 
 ## 주의
