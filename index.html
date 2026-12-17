@@ -241,6 +241,7 @@
       <textarea id="f-memo" name="memo" maxlength="1000" placeholder="예) 지하주차 가능, 오전 10시 이후 통화 가능"></textarea>
     </div>
 
+    <div class="alert" id="err-send">전송이 잠시 안 됐어요. 한 번 더 눌러주시거나 010-6443-3034로 문자 주세요.</div>
     <button type="submit" class="submit" id="btn">문의 남기기</button>
     <p class="fine">남겨주신 성함·연락처는 상담과 견적 안내에만 사용하고,<br>안내가 끝나면 파기합니다.</p>
   </form>
@@ -365,14 +366,20 @@
 
   // ── 전송 ──────────────────────────────────────────────
   function payload(){
+    return {
+      name:    nameInput.value.trim(),
+      phone:   phoneInput.value.trim(),
+      service: service,
+      area:    areaInput.value.trim(),
+      detail:  detailInput.value.trim(),
+      date:    dateInput.value.trim(),
+      memo:    memoInput.value.trim()
+    };
+  }
+
+  function toFormBody(p){
     var o = {};
-    o[ENTRY.name]    = nameInput.value.trim();
-    o[ENTRY.phone]   = phoneInput.value.trim();
-    o[ENTRY.service] = service;
-    o[ENTRY.area]    = areaInput.value.trim();
-    o[ENTRY.detail]  = detailInput.value.trim();
-    o[ENTRY.date]    = dateInput.value.trim();
-    o[ENTRY.memo]    = memoInput.value.trim();
+    Object.keys(ENTRY).forEach(function(k){ o[ENTRY[k]] = p[k] || ""; });
     return o;
   }
 
@@ -399,7 +406,18 @@
     });
   }
 
-  function send(body){
+  function send(p){
+    // 1) Google Apps Script로 배포된 경우 서버에서 전송(가장 확실)
+    if (window.google && google.script && google.script.run) {
+      return new Promise(function(resolve, reject){
+        google.script.run
+          .withSuccessHandler(function(r){ (r && r.ok) ? resolve(true) : reject(new Error("send-failed")); })
+          .withFailureHandler(function(){ reject(new Error("send-failed")); })
+          .submitInquiry(p);
+      });
+    }
+    // 2) 정적 호스팅: formResponse 직접 전송
+    var body = toFormBody(p);
     var params = new URLSearchParams();
     Object.keys(body).forEach(function(k){ params.append(k, body[k]); });
     return fetch(FORM_ACTION, {
@@ -432,6 +450,12 @@
       btn.disabled = false;
       btn.textContent = "문의 남기기";
       showDone();
+    }).catch(function(){
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = "문의 남기기";
+      showErr("err-send", true);
+      document.getElementById("err-send").scrollIntoView({ block:"center", behavior:"smooth" });
     });
   });
 
