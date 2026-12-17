@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="robots" content="noindex, nofollow">
+<title>편한 홈케어 · 편한케어 | 고객 문의 접수</title>
+<meta name="description" content="에어컨 분해세척(편한 홈케어), 정기청소·사무실 청소(편한케어) 문의·견적을 남겨주시면 확인 후 연락드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="편한 홈케어 · 고객 문의 접수">
+<meta property="og:description" content="에어컨 청소·정기청소 문의를 남겨주시면 확인 후 바로 연락드리겠습니다.">
+<meta property="og:image" content="https://harumarurang.github.io/pyeonhan-inquiry/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-64.png" sizes="64x64">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --cream:#FAF8F4;
+    --paper:#FFFFFF;
+    --navy:#1E2D3D;
+    --navy-soft:#3C4E5F;
+    --sage:#5E8B7E;
+    --sage-dark:#4A7266;
+    --sage-wash:#EDF2EE;
+    --line:#E7E2D7;
+    --muted:#71797F;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 40px}
+  header.top{padding:26px 0 6px;text-align:center}
+  header.top img{width:176px;height:auto;display:block;margin:0 auto}
+  .hero{text-align:center;padding:14px 4px 6px}
+  .hero h1{
+    font-size:26px;line-height:1.38;letter-spacing:-.5px;font-weight:800;margin:12px 0 10px;color:var(--navy);
+  }
+  .hero h1 em{font-style:normal;color:var(--sage-dark)}
+  .hero p{font-size:14.5px;color:var(--muted);margin:0 auto;max-width:380px;line-height:1.65}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 0}
+  .tags span{
+    font-size:12px;color:var(--sage-dark);background:var(--sage-wash);
+    border-radius:999px;padding:5px 11px;font-weight:600;
+  }
+  form{margin-top:18px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px;margin-bottom:12px;
+    box-shadow:0 1px 2px rgba(30,45,61,.03),0 8px 24px rgba(30,45,61,.035);
+  }
+  .q{font-size:14.5px;font-weight:700;color:var(--navy);margin:0 0 3px;display:flex;align-items:baseline;gap:5px}
+  .q .opt{font-size:11.5px;font-weight:600;color:#9AA3A9;letter-spacing:0}
+  .q .req{color:var(--sage);font-weight:800}
+  .hint{font-size:12.5px;color:#9AA3A9;margin:0 0 11px}
+  .svcs{display:grid;gap:8px;margin-top:4px}
+  .svc{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#FCFBF8;border:1.5px solid var(--line);border-radius:14px;
+    padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .06s;
+    font-family:inherit;color:inherit;
+  }
+  .svc:active{transform:scale(.994)}
+  .svc .ico{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--sage-wash);
+    display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;
+  }
+  .svc .tt{font-size:14.5px;font-weight:700;display:block;letter-spacing:-.2px}
+  .svc .ds{font-size:12px;color:var(--muted);display:block;margin-top:2px;line-height:1.45}
+  .svc .dot{
+    margin-left:auto;width:20px;height:20px;flex:0 0 20px;border-radius:50%;
+    border:1.5px solid #D5D2C9;position:relative;transition:all .15s;
+  }
+  .svc[aria-checked="true"]{border-color:var(--sage);background:#F4F8F4}
+  .svc[aria-checked="true"] .ico{background:#DCE9DF}
+  .svc[aria-checked="true"] .dot{border-color:var(--sage);background:var(--sage)}
+  .svc[aria-checked="true"] .dot::after{
+    content:"";position:absolute;left:5.5px;top:5.5px;width:6px;height:6px;border-radius:50%;background:#fff;
+  }
+  input[type=text],input[type=tel],textarea{
+    width:100%;font-family:inherit;font-size:16px;color:var(--navy);
+    background:#FCFBF8;border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 13px;line-height:1.45;transition:border-color .15s,background .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  input::placeholder,textarea::placeholder{color:#B3B9BE}
+  input:focus,textarea:focus{outline:none;border-color:var(--sage);background:#fff}
+  textarea{resize:vertical;min-height:84px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .chip{
+    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--navy-soft);
+    background:#F4F2EC;border:1px solid transparent;border-radius:999px;padding:6px 12px;cursor:pointer;
+  }
+  .chip.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+  .submit{
+    width:100%;font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.2px;
+    color:#fff;background:var(--sage-dark);border:0;border-radius:15px;padding:17px 16px;
+    cursor:pointer;margin-top:4px;
+    box-shadow:0 6px 18px rgba(74,114,102,.28);
+    transition:background .15s,transform .06s,opacity .15s;
+  }
+  .submit:active{transform:scale(.995)}
+  .submit[disabled]{opacity:.6;box-shadow:none;cursor:default}
+  .fine{font-size:11.5px;color:#9AA3A9;line-height:1.6;text-align:center;margin:12px 6px 0}
+  .fine a{color:var(--sage-dark);text-decoration:underline;text-underline-offset:2px}
+  .alert{
+    display:none;font-size:13px;font-weight:600;color:#B4472F;background:#FBEFEB;
+    border-radius:10px;padding:10px 12px;margin:0 0 10px;
+  }
+  .alert.show{display:block}
+  footer.foot{text-align:center;padding:22px 8px 0;color:#9AA3A9;font-size:12px;line-height:1.7}
+  footer.foot .brand{color:var(--navy-soft);font-weight:700;font-size:12.5px}
+  footer.foot a{color:var(--navy-soft);text-decoration:none;font-weight:700}
+  /* success */
+  .done{display:none;text-align:center;padding:34px 10px 20px}
+  .done.show{display:block}
+  .done .mark{
+    width:66px;height:66px;border-radius:50%;background:var(--sage);margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px rgba(94,139,126,.3);
+  }
+  .done .mark svg{width:32px;height:32px}
+  .done h2{font-size:21px;font-weight:800;letter-spacing:-.4px;margin:0 0 8px}
+  .done p{font-size:14.5px;color:var(--muted);margin:0 auto 6px;max-width:340px;line-height:1.65}
+  .done .call{
+    display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+    background:var(--navy);color:#fff;font-weight:700;font-size:15px;
+    text-decoration:none;border-radius:14px;padding:14px 22px;
+  }
+  .done .again{
+    display:block;margin:16px auto 0;background:none;border:0;font-family:inherit;
+    font-size:13px;color:#9AA3A9;text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+  }
+  .done .note{font-size:12px;color:#9AA3A9;margin-top:18px}
+  .noscript{background:#FBEFEB;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:12px}
+  @media (max-width:359px){
+    .hero h1{font-size:23px}
+    .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img src="assets/logo.png" alt="편한 홈케어 relaxed homecare" width="176" height="56">
+  </header>
+
+  <section class="hero">
+    <h1>에어컨 청소 · 정기청소<br><em>문의 남겨주세요</em></h1>
+    <p>작업 중이라 전화를 받지 못했습니다.<br>아래에 몇 가지만 적어주시면 확인 후 바로 연락드리겠습니다.</p>
+    <div class="tags">
+      <span>에어컨 분해세척</span><span>정기청소 · 사무실</span><span>세탁기 · 매트리스</span>
+    </div>
+  </section>
+
+  <form id="inquiry" novalidate>
+    <noscript>
+      <div class="noscript">자바스크립트가 꺼져 있어 이 화면에서 접수가 어렵습니다. <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5AHiCh7sdJbPGYlu2IEh30qmM9GvCUD66Fsl9QHVWJSxuyw/viewform">여기를 눌러 문의를 남겨주세요.</a></div>
+    </noscript>
+
+    <div class="card">
+      <p class="q">어떤 작업 문의인가요? <span class="req">*</span></p>
+      <p class="hint">하나만 골라주세요</p>
+      <div class="svcs" role="radiogroup" aria-label="서비스 구분">
+        <button type="button" class="svc" role="radio" aria-checked="false" data-value="에어컨 분해세척 (벽걸이·스탠드·투인원·시스템)">
+          <span class="ico" aria-hidden="true">❄️</span>
+          <span><span class="tt">에어컨 분해세척</span><span class="ds">벽걸이 · 스탠드 · 투인원 · 1WAY / 4WAY</span></span>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="svc" role="radio" aria-checked="false" data-value="정기청소 · 사무실/상가 청소">
+          <span class="ico" aria-hidden="true">🏢</span>
+          <span><span class="tt">정기청소 · 사무실 청소</span><span class="ds">사무실 · 상가 · 원룸 (정기 / 단건)</span></span>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="svc" role="radio" aria-checked="false" data-value="기타 가전청소 · 견적 문의">
+          <span class="ico" aria-hidden="true">🧺</span>
+          <span><span class="tt">기타 가전청소 · 견적 문의</span><span class="ds">세탁기 · 매트리스 · 그 외 견적</span></span>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="alert" id="err-service">문의하실 작업을 하나 골라주세요.</div>
+    </div>
+
+    <div class="card">
+      <p class="q">성함 / 업체명 <span class="req">*</span></p>
+      <p class="hint">사무실은 업체명을 적어주세요</p>
+      <input type="text" id="f-name" name="name" autocomplete="name" placeholder="홍길동 / OO상사" maxlength="60">
+      <div class="alert" id="err-name">성함(업체명)을 적어주세요.</div>
+    </div>
+
+    <div class="card">
+      <p class="q">연락처 <span class="req">*</span></p>
+      <p class="hint">전화드릴 번호입니다</p>
+      <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="20">
+      <div class="alert" id="err-phone">연락처를 정확히 적어주세요.</div>
+    </div>
+
+    <div class="card">
+      <p class="q">지역 <span class="opt">(동 단위)</span></p>
+      <p class="hint">출장 가능 여부를 바로 확인할 수 있어요 · 예) 강남구 자곡동</p>
+      <input type="text" id="f-area" name="area" placeholder="예) 송파구 문정동" maxlength="60">
+    </div>
+
+    <div class="card">
+      <p class="q"><span id="detail-label">기종 · 대수</span> <span class="opt">(선택)</span></p>
+      <p class="hint" id="detail-hint">예) 벽걸이 2대, 4WAY 3대</p>
+      <input type="text" id="f-detail" name="detail" placeholder="예) 벽걸이 2대" maxlength="120">
+    </div>
+
+    <div class="card">
+      <p class="q">희망 일정 <span class="opt">(선택)</span></p>
+      <p class="hint">편하신 때를 눌러주세요. 직접 적으셔도 됩니다.</p>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-v="오늘 오후">오늘 오후</button>
+        <button type="button" class="chip" data-v="내일 오전">내일 오전</button>
+        <button type="button" class="chip" data-v="이번 주말">이번 주말</button>
+        <button type="button" class="chip" data-v="아무 때나">아무 때나</button>
+      </div>
+      <input type="text" id="f-date" name="date" placeholder="예) 12/22 오전, 토요일 오후" maxlength="80">
+    </div>
+
+    <div class="card">
+      <p class="q">남기실 말씀 <span class="opt">(선택)</span></p>
+      <p class="hint">주차, 엘리베이터, 반려동물 등 알려주시면 좋아요</p>
+      <textarea id="f-memo" name="memo" maxlength="1000" placeholder="예) 지하주차 가능, 오전 10시 이후 통화 가능"></textarea>
+    </div>
+
+    <button type="submit" class="submit" id="btn">문의 남기기</button>
+    <p class="fine">남겨주신 성함·연락처는 상담과 견적 안내에만 사용하고,<br>안내가 끝나면 파기합니다.</p>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    </div>
+    <h2>접수가 완료되었습니다</h2>
+    <p>작업 마치는 대로 빠르게 연락드리겠습니다.</p>
+    <p>급하신 편이면 아래 번호로 전화 주세요.</p>
+    <a class="call" href="tel:01064433034">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.9 1.3z"/></svg>
+      010-6443-3034
+    </a>
+    <button type="button" class="again" id="again">문의 한 건 더 남기기</button>
+    <p class="note">편한 홈케어 · 편한케어</p>
+  </section>
+
+  <footer class="foot">
+    <div class="brand">편한 홈케어 · 편한케어</div>
+    <div>에어컨 분해세척 · 정기청소 · 사무실 청소</div>
+    <div style="margin-top:6px"><a href="tel:01064433034">010-6443-3034</a></div>
+  </footer>
+</div>
+
+<iframe name="gform-target" id="gform-target" title="전송" style="position:absolute;width:0;height:0;border:0;visibility:hidden" aria-hidden="true"></iframe>
+
+<script>
+(function(){
+  "use strict";
+
+  // ── Google Forms 연결 정보 ──────────────────────────────
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSe5AHiCh7sdJbPGYlu2IEh30qmM9GvCUD66Fsl9QHVWJSxuyw/formResponse";
+  var ENTRY = {
+    name:    "entry.247504756",   // 성함 / 업체명
+    phone:   "entry.1084788544",  // 연락처
+    service: "entry.895907356",   // 서비스 구분
+    area:    "entry.1247727417",  // 지역 (동 단위)
+    detail:  "entry.2012769902",  // 기종·대수 / 평수
+    date:    "entry.602351238",   // 희망 일정
+    memo:    "entry.1838760262"   // 기타 요청사항
+  };
+
+  var form     = document.getElementById("inquiry");
+  var doneBox  = document.getElementById("done");
+  var btn      = document.getElementById("btn");
+  var service  = "";
+  var sending  = false;
+
+  // ── 서비스 선택 ────────────────────────────────────────
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".svc"));
+  var detailLabel = document.getElementById("detail-label");
+  var detailHint  = document.getElementById("detail-hint");
+  var detailInput = document.getElementById("f-detail");
+
+  function pickService(card){
+    service = card.getAttribute("data-value");
+    cards.forEach(function(c){ c.setAttribute("aria-checked", c === card ? "true" : "false"); });
+    document.getElementById("err-service").classList.remove("show");
+    if (service.indexOf("에어컨") === 0) {
+      detailLabel.textContent = "기종 · 대수";
+      detailHint.textContent  = "예) 벽걸이 2대, 스탠드 1대, 4WAY 3대";
+      detailInput.placeholder = "예) 벽걸이 2대";
+    } else if (service.indexOf("정기청소") === 0) {
+      detailLabel.textContent = "평수 · 공간";
+      detailHint.textContent  = "예) 사무실 25평, 화장실 포함 / 상가 15평";
+      detailInput.placeholder = "예) 사무실 25평";
+    } else {
+      detailLabel.textContent = "품목 · 수량";
+      detailHint.textContent  = "예) 드럼세탁기 1대, 매트리스 퀸 1개";
+      detailInput.placeholder = "예) 드럼세탁기 1대";
+    }
+  }
+  cards.forEach(function(card){
+    card.addEventListener("click", function(){ pickService(card); });
+    card.addEventListener("keydown", function(e){
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); pickService(card); }
+    });
+  });
+
+  // ── 희망 일정 빠른 선택 ────────────────────────────────
+  var dateInput = document.getElementById("f-date");
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(chip){
+    chip.addEventListener("click", function(){
+      var v = chip.getAttribute("data-v");
+      var parts = dateInput.value.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+      var at = parts.indexOf(v);
+      if (at >= 0) { parts.splice(at, 1); chip.classList.remove("on"); }
+      else { parts.push(v); chip.classList.add("on"); }
+      dateInput.value = parts.join(", ");
+    });
+  });
+
+  // ── 검증 ──────────────────────────────────────────────
+  var nameInput  = document.getElementById("f-name");
+  var phoneInput = document.getElementById("f-phone");
+  var areaInput  = document.getElementById("f-area");
+  var memoInput  = document.getElementById("f-memo");
+
+  function showErr(id, on){ document.getElementById(id).classList[on ? "add" : "remove"]("show"); }
+
+  function validate(){
+    var ok = true;
+    if (!service) { showErr("err-service", true); ok = false; }
+    if (!nameInput.value.trim()) { showErr("err-name", true); ok = false; }
+    else showErr("err-name", false);
+
+    var digits = phoneInput.value.replace(/[^0-9]/g, "");
+    if (digits.length < 9 || digits.length > 11) { showErr("err-phone", true); ok = false; }
+    else showErr("err-phone", false);
+
+    return ok;
+  }
+
+  [nameInput, phoneInput].forEach(function(el){
+    el.addEventListener("input", function(){
+      if (el === nameInput && el.value.trim()) showErr("err-name", false);
+      if (el === phoneInput) { var d = el.value.replace(/[^0-9]/g,""); if (d.length >= 9) showErr("err-phone", false); }
+    });
+  });
+
+  // ── 전송 ──────────────────────────────────────────────
+  function payload(){
+    var o = {};
+    o[ENTRY.name]    = nameInput.value.trim();
+    o[ENTRY.phone]   = phoneInput.value.trim();
+    o[ENTRY.service] = service;
+    o[ENTRY.area]    = areaInput.value.trim();
+    o[ENTRY.detail]  = detailInput.value.trim();
+    o[ENTRY.date]    = dateInput.value.trim();
+    o[ENTRY.memo]    = memoInput.value.trim();
+    return o;
+  }
+
+  function iframeSubmit(body){
+    return new Promise(function(resolve){
+      var f = document.createElement("form");
+      f.method = "POST";
+      f.action = FORM_ACTION;
+      f.target = "gform-target";
+      f.style.display = "none";
+      Object.keys(body).forEach(function(k){
+        var i = document.createElement("input");
+        i.type = "hidden"; i.name = k; i.value = body[k];
+        f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      var frame = document.getElementById("gform-target");
+      var settled = false;
+      function finish(){ if (settled) return; settled = true; resolve(true); }
+      frame.addEventListener("load", finish, { once:true });
+      f.submit();
+      setTimeout(finish, 6000);
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 15000);
+    });
+  }
+
+  function send(body){
+    var params = new URLSearchParams();
+    Object.keys(body).forEach(function(k){ params.append(k, body[k]); });
+    return fetch(FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: params.toString()
+    }).then(function(){ return true; }).catch(function(){ return iframeSubmit(body); });
+  }
+
+  function showDone(){
+    form.style.display = "none";
+    doneBox.classList.add("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (sending) return;
+    if (!validate()) {
+      var firstErr = document.querySelector(".alert.show");
+      if (firstErr) firstErr.scrollIntoView({ block:"center", behavior:"smooth" });
+      return;
+    }
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+    send(payload()).then(function(){
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = "문의 남기기";
+      showDone();
+    });
+  });
+
+  document.getElementById("again").addEventListener("click", function(){
+    form.reset();
+    service = "";
+    cards.forEach(function(c){ c.setAttribute("aria-checked", "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.classList.remove("on"); });
+    doneBox.classList.remove("show");
+    form.style.display = "";
+    pickServicePlaceholder();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function pickServicePlaceholder(){
+    detailLabel.textContent = "기종 · 대수";
+    detailHint.textContent  = "예) 벽걸이 2대, 4WAY 3대";
+    detailInput.placeholder = "예) 벽걸이 2대";
+  }
+})();
+</script>
+</body>
+</html>
